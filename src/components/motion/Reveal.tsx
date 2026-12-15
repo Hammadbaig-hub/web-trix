@@ -54,8 +54,8 @@ export function Reveal() {
         if (rect.top < fold * 0.92) return; // already on screen: leave it alone
         const name = el.dataset.reveal ?? "up";
         const anim = el.animate(reduce ? variants.fade : variants[name] ?? variants.up, {
-          duration: reduce ? 700 : 1000,
-          delay: Number(el.dataset.delay ?? 0),
+          duration: reduce ? 1000 : 1400,
+          delay: Number(el.dataset.delay ?? 0) * 1.4,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           fill: "both",
         });

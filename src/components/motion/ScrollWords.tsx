@@ -14,7 +14,7 @@ export function ScrollWords({ text, accent = "", className = "" }: { text: strin
     ref.current?.querySelectorAll<HTMLElement>("[data-w]").forEach((w, i) => {
       w.style.opacity = String(Math.min(1, Math.max(0.16, lit - i)));
     });
-  }, 0.85, 0.25);
+  }, 0.9, 0.15);
   return (
     <h2 ref={ref} className={className}>
       {words.map((w, i) => <span key={i} data-w className="transition-opacity duration-150">{w} </span>)}
