@@ -15,32 +15,32 @@ export async function login(_: { error: string }, form: FormData) {
   await new Promise((r) => setTimeout(r, 400)); // slow down guessing
   if (!checkPassword(String(form.get("password") ?? ""))) return { error: "Wrong password." };
   await setAdminSession();
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
   return { error: "" };
 }
 
 export async function logout() {
   await clearAdminSession();
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function setStatus(id: string, status: string) {
   if (!(await isAdmin())) throw new Error("Not signed in");
   if (!STATUSES.includes(status as LeadStatus)) return;
   await updateLead(id, { status: status as LeadStatus });
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function saveNotes(id: string, notes: string) {
   if (!(await isAdmin())) throw new Error("Not signed in");
   await updateLead(id, { notes: notes.slice(0, 4000) });
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function removeLead(id: string) {
   if (!(await isAdmin())) throw new Error("Not signed in");
   await deleteLead(id);
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function testAlert() {

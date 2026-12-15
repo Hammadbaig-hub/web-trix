@@ -1,6 +1,7 @@
 import "server-only";
 import type { Lead } from "./store";
 import { site } from "@/data/site";
+import { waDigits } from "./phone";
 
 // Instant alerts for every new lead. Each channel is optional and switched on by its env vars:
 // - Telegram: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (several chat ids can be comma-separated)
@@ -9,13 +10,6 @@ import { site } from "@/data/site";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const scoreIcon = { hot: "🔥 HOT", warm: "🟠 WARM", cool: "🔵 COOL" } as const;
-
-function digits(phone?: string) {
-  let d = (phone ?? "").replace(/\D/g, "");
-  if (d.startsWith("00")) d = d.slice(2);
-  if (d.startsWith("0") && d.length === 11) d = "92" + d.slice(1); // Pakistani local format 03xx…
-  return d.length >= 10 ? d : "";
-}
 
 function telegramMessage(lead: Lead) {
   const lines = [
@@ -74,7 +68,7 @@ async function sendWebhook(lead: Lead) {
 
 function leadButtons(lead: Lead) {
   const buttons = [{ text: "Open dashboard", url: `${site.url}/admin` }];
-  const wa = digits(lead.phone);
+  const wa = waDigits(lead.phone);
   if (wa) buttons.push({ text: "WhatsApp them", url: `https://wa.me/${wa}?text=${encodeURIComponent(`Hi ${lead.name.split(" ")[0]}, this is Webtrix about your request ${lead.ref}.`)}` });
   return buttons;
 }

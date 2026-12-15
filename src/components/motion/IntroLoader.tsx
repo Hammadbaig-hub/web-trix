@@ -1,9 +1,14 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { LogoMark } from "../Logo";
 
-// Branded loading screen for a full page load. Pure CSS: it plays and lifts away by
-// itself in about 1.4 seconds, never blocks clicks, and costs no JavaScript.
-// Moving between pages inside the site does not show it again.
+// Branded loading screen for a full page load. The animation is pure CSS: it plays and
+// lifts away by itself in about 1.4 seconds and never blocks clicks. Moving between pages
+// inside the site does not show it again. Hidden on the private admin pages.
 export function IntroLoader() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null; // not on the private dashboard
   return (
     <div className="intro-loader" aria-hidden="true">
       <div className="flex flex-col items-center gap-5">

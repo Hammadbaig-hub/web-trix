@@ -65,6 +65,7 @@ export function Dashboard({ leads, now }: { leads: Lead[]; now: number }) {
           <div><h1 className="font-display text-2xl font-bold">Leads</h1><p className="text-xs text-muted">Every brief and fix-plan request from the website</p></div>
         </div>
         <div className="flex gap-2">
+          <Link href="/admin/outreach" className="btn-accent btn-sm">Outreach →</Link>
           <Link href="/" className="btn-ghost btn-sm">View site</Link>
           <button type="button" onClick={() => start(async () => setAlertMsg(await testAlert()))} className="btn-ghost btn-sm">Send test alert</button>
           <a href="/api/admin/export" className="btn-ghost btn-sm">Export CSV</a>

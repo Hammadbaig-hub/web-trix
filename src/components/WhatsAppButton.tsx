@@ -1,7 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 
 export function WhatsAppButton() {
-  if (!site.whatsapp) return null;
+  const pathname = usePathname();
+  if (!site.whatsapp || pathname.startsWith("/admin")) return null;
   return (
     <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Webtrix, I'd like to discuss a project.")}`} target="_blank" rel="noopener noreferrer"
       className="no-print fixed bottom-6 left-6 z-[60] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition hover:-translate-y-0.5 sm:flex" aria-label="Chat on WhatsApp">

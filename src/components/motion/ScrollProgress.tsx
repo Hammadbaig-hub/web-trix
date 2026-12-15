@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 // Thin gradient bar at the top of the page showing how far the visitor has scrolled.
 export function ScrollProgress() {
+  const pathname = usePathname();
   const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let raf = 0;
@@ -23,6 +25,7 @@ export function ScrollProgress() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+  if (pathname.startsWith("/admin")) return null;
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 top-0 z-[80] h-[3px]" aria-hidden="true">
       <div ref={bar} className="h-full origin-left bg-gradient-to-r from-indigo via-violet to-coral" style={{ transform: "scaleX(0)" }} />
