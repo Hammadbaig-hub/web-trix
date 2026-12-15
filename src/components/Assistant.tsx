@@ -13,7 +13,7 @@ export function Assistant() {
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Hi! I’m the Webtrix assistant. Ask about services, timelines, pricing or how we work. For anything specific, I’ll connect you to a human." },
+    { from: "bot", text: "Hi! I’m the Webtrix AI assistant. Ask about services, timelines, pricing or how we work, in English or Urdu. For anything specific, I’ll connect you to a human." },
   ]);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -36,7 +36,7 @@ export function Assistant() {
     setMsgs((m) => [...m, { from: "me", text: t }]);
     setBusy(true);
     try {
-      const res = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: t }) });
+      const res = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: t, history: msgs.slice(1).map(({ from, text }) => ({ from, text })) }) });
       const data = await res.json();
       setMsgs((m) => [...m, { from: "bot", text: data.text, links: data.links }]);
     } catch {
@@ -53,7 +53,7 @@ export function Assistant() {
           <div className="flex items-center justify-between bg-ink px-5 py-4 text-white">
             <div>
               <div className="font-display font-bold">Ask Webtrix</div>
-              <div className="flex items-center gap-1.5 text-xs text-white/70"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Instant answers · humans on standby</div>
+              <div className="flex items-center gap-1.5 text-xs text-white/70"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> AI assistant · humans on standby</div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="rounded-full p-1.5 hover:bg-white/10">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>

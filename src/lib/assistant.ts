@@ -5,12 +5,13 @@ import { faqs, universalTerms, site } from "@/data/site";
 // No external AI service and no cost. It hands over to a human for anything specific.
 export type Reply = { text: string; links?: { href: string; label: string }[] };
 
-type Doc = { keys: string[]; reply: Reply; intent?: boolean };
+type Doc = { keys: string[]; reply: Reply; intent?: boolean; service?: string; solo?: boolean };
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9$%\s]/g, " ");
 
 const docs: Doc[] = [
   ...services.map<Doc>((s) => ({
+    service: s.name,
     keys: [s.name, s.short, s.id, ...s.tech, s.glance, ...(s.id === "ai" ? ["chatbot", "chat bot", "assistant", "gpt", "llm"] : [])].map(norm),
     reply: {
       text: `${s.name}: ${s.promise} Typical timeline: ${s.timeline} Included: ${s.included.slice(0, 2).join(" ")}`,
@@ -28,7 +29,7 @@ const docs: Doc[] = [
   { intent: true, keys: ["audit", "check", "slow", "speed", "seo", "google", "rank"].map(norm), reply: { text: "Want to see where your current site stands? Our free instant website check tests speed basics, security and SEO structure in under a minute.", links: [{ href: "/free-audit", label: "Run free website check" }, { href: "/services/seo", label: "SEO & Speed service" }] } },
   { intent: true, keys: ["portfolio", "work", "projects", "examples", "case study", "clients"].map(norm), reply: { text: "Have a look at Prime Associates (a construction and real estate platform with calculators, booking and an admin panel) and Tastes From Home (a food e-commerce concept). We label client projects and concept builds honestly.", links: [{ href: "/work", label: "See our work" }] } },
   { intent: true, keys: ["contact", "email", "call", "talk", "human", "whatsapp", "phone", "meet"].map(norm), reply: { text: `You can reach a real person at ${site.email} or Instagram ${site.instagramHandle}. ${site.replyPromise}.`, links: [{ href: "/contact", label: "Send a brief" }] } },
-  { intent: true, keys: ["ai builder", "website builder", "builder", "wix", "agi", "generated", "made with ai", "use ai"].map(norm), reply: { text: faqs[faqs.length - 1][1], links: [{ href: "/blog/ai-website-builder-vs-custom-development", label: "Read: AI builders vs. a team" }] } },
+  { intent: true, solo: true, keys: ["ai builder", "website builder", "builder", "wix", "agi", "generated", "made with ai", "use ai"].map(norm), reply: { text: faqs[faqs.length - 1][1], links: [{ href: "/blog/ai-website-builder-vs-custom-development", label: "Read: AI builders vs. a team" }] } },
   { intent: true, keys: ["where", "location", "pakistan", "country", "timezone", "worldwide"].map(norm), reply: { text: faqs[5][1] } },
 ];
 
@@ -42,8 +43,7 @@ export function answer(question: string): Reply {
   const q = new Set(tokens(question));
   if (/^\s*(hi|hello|hey|salam|assalam|aoa|good (morning|evening|afternoon))\b/i.test(question)) return greeting;
   if (!q.size) return fallback;
-  let best: { d: Doc; s: number } | null = null;
-  for (const d of docs) {
+  const scored = docs.map((d) => {
     let s = 0;
     for (const key of d.keys) {
       const kw = tokens(key);
@@ -52,10 +52,21 @@ export function answer(question: string): Reply {
       if (hits === kw.length) s += 2 + kw.length; // whole phrase present
       else if (kw.length > 2) s += hits * 0.5; // partial match on longer phrases (FAQ questions)
     }
-    if (d.intent) s *= 2; // what the visitor asks (price, time, refund…) outweighs the topic
-    if (!best || s > best.s) best = { d, s };
+    return { d, s };
+  });
+  const best = (pick: (d: Doc) => boolean) => scored.filter((x) => pick(x.d)).sort((a, b) => b.s - a.s)[0];
+  const svc = best((d) => !!d.service);
+  const intent = best((d) => !!d.intent);
+  const other = best((d) => !d.service && !d.intent);
+
+  // A question that names a service AND asks about price, time, refunds… gets both answers.
+  if (svc && svc.s >= 3 && intent && intent.s >= 3 && !intent.d.solo) {
+    const name = svc.d.service!;
+    const links = [...(svc.d.reply.links ?? []).slice(0, 1), ...(intent.d.reply.links ?? []).slice(0, 1)];
+    return { text: `${name}: ${svc.d.reply.text.split(": ").slice(1).join(": ").split(" Included:")[0]} ${intent.d.reply.text}`, links };
   }
-  return best && best.s >= 3 ? best.d.reply : fallback;
+  const top = [svc, intent && { ...intent, s: intent.s * 2 }, other].filter((x): x is { d: Doc; s: number } => !!x).sort((a, b) => b.s - a.s)[0];
+  return top && top.s >= 3 ? top.d.reply : fallback;
 }
 
 const greeting: Reply = {
