@@ -42,3 +42,14 @@ export async function removeLead(id: string) {
   await deleteLead(id);
   revalidatePath("/admin");
 }
+
+export async function testAlert() {
+  if (!(await isAdmin())) throw new Error("Not signed in");
+  const { sendTestAlert } = await import("@/lib/notify");
+  try {
+    const r = await sendTestAlert();
+    return r.ok ? "Test alert sent. Check Telegram." : r.reason;
+  } catch {
+    return "Couldn’t reach Telegram. Try again in a minute.";
+  }
+}

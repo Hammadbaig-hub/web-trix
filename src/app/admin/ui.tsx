@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useMemo, useState, useTransition } from "react";
 import type { Lead } from "@/lib/store";
-import { login, logout, removeLead, saveNotes, setStatus } from "./actions";
+import { login, logout, removeLead, saveNotes, setStatus, testAlert } from "./actions";
 import { LogoMark } from "@/components/Logo";
 
 export function LoginForm() {
@@ -32,6 +32,7 @@ export function Dashboard({ leads, now }: { leads: Lead[]; now: number }) {
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [alertMsg, setAlertMsg] = useState("");
 
   const stats = useMemo(() => {
     const weekAgo = now - 7 * 864e5;
@@ -65,10 +66,13 @@ export function Dashboard({ leads, now }: { leads: Lead[]; now: number }) {
         </div>
         <div className="flex gap-2">
           <Link href="/" className="btn-ghost btn-sm">View site</Link>
+          <button type="button" onClick={() => start(async () => setAlertMsg(await testAlert()))} className="btn-ghost btn-sm">Send test alert</button>
           <a href="/api/admin/export" className="btn-ghost btn-sm">Export CSV</a>
           <button type="button" onClick={() => start(() => logout())} className="btn-ghost btn-sm">Sign out</button>
         </div>
       </div>
+
+      {alertMsg && <p className="mt-4 rounded-lg bg-soft px-4 py-2.5 text-sm text-ink-2" role="status">{alertMsg}</p>}
 
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5">
         {[["Total leads", stats.total], ["This week", stats.week], ["New (unanswered)", stats.fresh], ["Hot & open", stats.hot], ["Won", stats.won]].map(([k, v]) => (
