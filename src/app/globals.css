@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbfaff;
+  --color-card: #ffffff;
+  --color-ink: #14122b;
+  --color-ink-2: #2c2950;
+  --color-muted: #5d5a7a;
+  --color-line: #e7e4f5;
+  --color-soft: #f3f1fd;
+  --color-violet: #6a5ae0;
+  --color-indigo: #534ab7;
+  --color-lavender: #c9c4f0;
+  --color-coral: #e0602f;
+  --color-coral-soft: #fff1ea;
+  --color-butter: #fff4d6;
+  --color-mint: #e7f8ef;
+  --color-success: #1f8a52;
+
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-plex), Consolas, monospace;
+
+  --radius-xl2: 1.25rem;
+  --shadow-card: 0 1px 2px rgba(20, 18, 43, 0.04), 0 8px 24px -12px rgba(83, 74, 183, 0.18);
+  --shadow-lift: 0 2px 4px rgba(20, 18, 43, 0.05), 0 24px 48px -20px rgba(83, 74, 183, 0.35);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 138, 82, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(31, 138, 82, 0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-lavender); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-coral); outline-offset: 3px; border-radius: 6px; }
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility section {
+  @apply py-20 sm:py-28;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-indigo;
+  &::before { content: ""; @apply h-px w-6 bg-coral; }
+}
+
+@utility title-display {
+  @apply font-display font-extrabold tracking-[-0.035em] text-ink; line-height: 0.98;
+}
+
+@utility title-section {
+  @apply font-display text-4xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl; line-height: 1.04;
+}
+
+@utility lead {
+  @apply text-lg leading-relaxed text-muted;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-ink text-white shadow-[0_8px_20px_-8px_rgba(20,18,43,0.6)] hover:-translate-y-0.5 hover:bg-indigo;
+}
+
+@utility btn-accent {
+  @apply btn bg-coral text-white shadow-[0_8px_20px_-8px_rgba(224,96,47,0.7)] hover:-translate-y-0.5 hover:brightness-105;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-indigo hover:text-indigo;
+}
+
+@utility btn-sm {
+  @apply px-4 py-2 text-xs;
+}
+
+@utility card {
+  @apply rounded-xl2 border border-line bg-card shadow-card;
+}
+
+@utility card-hover {
+  @apply card transition-all duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-lift;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink-2;
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-butter px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-2;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo focus:ring-4 focus:ring-indigo/10;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink-2;
+}
+
+@utility grid-bg {
+  background-image:
+linear-gradient(to right, rgba(83, 74, 183, 0.07) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(83, 74, 183, 0.07) 1px, transparent 1px);
+background-size: 44px 44px;
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-indigo) 10%, var(--color-violet) 45%, var(--color-coral) 90%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+@utility prose-post {
+  & p { @apply mb-5 text-[1.075rem] leading-[1.8] text-ink-2; }
+  & h2 { @apply mt-12 mb-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl; }
+  & ul { @apply mb-6 space-y-3 pl-0; }
+  & li { @apply relative pl-7 text-[1.05rem] leading-relaxed text-ink-2; }
+  & li::before { content: ""; @apply absolute left-1 top-[0.7em] h-2 w-2 rounded-full bg-coral; }
+}
+
+/* Scroll reveal with pure CSS (scroll-driven animations). No JavaScript, so it can
+   never fight React hydration. Browsers without support simply show content. */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
