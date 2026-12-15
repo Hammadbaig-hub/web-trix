@@ -160,9 +160,14 @@ color: transparent;
   }
 }
 
+/* Hovering the services strip pauses it, so anyone can read it at their own pace. */
+.animate-marquee:hover { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *:not(.animate-marquee), *::before, *::after { animation: none !important; transition: none !important; }
+  /* The services strip keeps moving, just more slowly, for people who prefer less motion. */
+  .animate-marquee { animation-duration: 80s; }
 }
 
 @media print {
