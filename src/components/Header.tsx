@@ -78,7 +78,7 @@ export function Header() {
         {open && (
           <div className="border-t border-line bg-white lg:hidden">
             <nav className="container-x flex flex-col py-4" aria-label="Mobile">
-              {[{ href: "/", label: "Home" }, ...nav, { href: "/free-audit", label: "Free website check" }, { href: "/contact", label: "Contact" }].map((item) => (
+              {[...nav, { href: "/free-audit", label: "Free website check" }, { href: "/contact", label: "Contact" }].map((item) => (
                 <Link key={item.href} href={item.href} className="border-b border-line/70 py-3.5 font-display text-lg font-semibold text-ink">
                   {item.label}
                 </Link>
