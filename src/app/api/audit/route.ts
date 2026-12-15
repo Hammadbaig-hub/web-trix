@@ -1,4 +1,6 @@
 import { runAudit } from "@/lib/audit";
+import { rulesReport } from "@/lib/audit-report";
+import { aiOn } from "@/lib/ai-assistant";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
@@ -14,7 +16,8 @@ export async function POST(req: Request) {
   if (!url) return Response.json({ ok: false, error: "Enter your website address." }, { status: 400 });
   try {
     const result = await runAudit(url);
-    return Response.json({ ok: true, result });
+    // The built-in report arrives instantly; when AI is on, the page asks for the AI-written one next.
+    return Response.json({ ok: true, result, report: rulesReport(result), ai: aiOn() });
   } catch (err) {
     const msg = err instanceof Error && !/fetch failed|ENOTFOUND|aborted|timeout/i.test(err.message)
       ? err.message

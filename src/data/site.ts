@@ -9,7 +9,7 @@ export const site = {
     (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "https://webtrix.pk"),
   tagline: "We build what runs your business.",
   description:
-    "Webtrix is a full-stack web and software studio from Pakistan. Websites, custom software, Shopify and WordPress stores, AI integration, automation, and SEO and speed optimization for businesses worldwide.",
+    "Web and software studio from Pakistan: websites, custom software, Shopify and WordPress stores, AI and automation, SEO and speed. Fast, and yours to keep.",
   email: "webtrixdevofficial@gmail.com",
   instagram: "https://instagram.com/webtrix.pk",
   instagramHandle: "@webtrix.pk",

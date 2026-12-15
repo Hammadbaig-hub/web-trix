@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <section className="section">
         <div className="container-x space-y-5">
           {services.map((s, i) => (
-            <Link key={s.id} href={`/services/${s.id}`} className="card-hover reveal group grid gap-6 p-7 sm:p-9 md:grid-cols-[auto_1fr_auto] md:items-center" data-delay={(i % 2) * 60}>
+            <Link key={s.id} href={`/services/${s.id}`} className="card-hover spotlight reveal group grid gap-6 p-7 sm:p-9 md:grid-cols-[auto_1fr_auto] md:items-center" data-delay={(i % 2) * 60}>
               <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-soft text-indigo transition group-hover:bg-indigo group-hover:text-white"><ServiceIcon id={s.id} className="h-9 w-9" /></span>
               <div>
                 <div className="flex flex-wrap items-center gap-3">

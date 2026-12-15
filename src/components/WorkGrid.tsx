@@ -21,7 +21,7 @@ export function WorkGrid() {
       </div>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {items.map((p) => (
-          <Link key={p.slug} href={`/work/${p.slug}`} className="card-hover group overflow-hidden p-4">
+          <Link key={p.slug} href={`/work/${p.slug}`} className="card-hover spotlight group overflow-hidden p-4">
             <div className="grid grid-cols-[1.5fr_1fr] gap-3">
               <ScreenMock theme={p.theme} screen={p.screens[0]} />
               <div className="grid gap-3"><ScreenMock theme={p.theme} screen={p.screens[2]} compact /></div>

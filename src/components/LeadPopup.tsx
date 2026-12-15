@@ -60,7 +60,7 @@ export function LeadPopup() {
           <h2 id="offer-title" className="mt-4 font-display text-3xl font-extrabold leading-tight">Is your website losing you customers?</h2>
         </div>
         <div className="px-7 pb-7 pt-5">
-          <p className="text-muted">Run our free instant check for speed, security and SEO basics. Then, if you want, a human sends you a prioritised fix plan. No sign-up, no spam.</p>
+          <p className="text-muted">Run our free instant check for speed, SEO, security and AI-search readiness: see your site the way ChatGPT sees it. Then, if you want, a human sends you a prioritised fix plan. No sign-up, no spam.</p>
           <div className="mt-6 flex flex-col gap-2.5">
             <Link href="/free-audit" onClick={() => setShow(false)} className="btn-accent py-3.5">Check my website free →</Link>
             <Link href="/contact" onClick={() => setShow(false)} className="btn-ghost py-3">No site yet? Plan a new build</Link>

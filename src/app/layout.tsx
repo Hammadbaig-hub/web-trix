@@ -13,6 +13,10 @@ import { LeadPopup } from "@/components/LeadPopup";
 import { MobileCta } from "@/components/MobileCta";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { JsonLd } from "@/components/JsonLd";
+import { Reveal } from "@/components/motion/Reveal";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { Spotlight } from "@/components/motion/Spotlight";
+import { IntroLoader } from "@/components/motion/IntroLoader";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -54,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
         <JsonLd data={orgLd} />
+        <IntroLoader />
+        <ScrollProgress />
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
@@ -61,6 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <MobileCta />
         <LeadPopup />
+        <Reveal />
+        <Spotlight />
         <Suspense fallback={null}>
           <Analytics />
           <SpeedInsights />

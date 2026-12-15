@@ -146,28 +146,58 @@ color: transparent;
   & li::before { content: ""; @apply absolute left-1 top-[0.7em] h-2 w-2 rounded-full bg-coral; }
 }
 
-/* Scroll reveal with pure CSS (scroll-driven animations). No JavaScript, so it can
-   never fight React hydration. Browsers without support simply show content. */
-@keyframes reveal-in {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: none; }
+/* Page-load entrance for the hero (pure CSS, runs before any JavaScript). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: reveal-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
-  }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.hero-in { animation: rise-in 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+
+/* Branded loading screen: shows the logo for a moment on a full page load, then lifts away. */
+@keyframes intro-out { to { opacity: 0; visibility: hidden; transform: translateY(-2%); } }
+@keyframes intro-logo { from { opacity: 0; transform: scale(0.7) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-bar { from { transform: translateX(-100%); } to { transform: none; } }
+.intro-loader {
+  position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, var(--color-paper) 70%);
+  pointer-events: none;
+  animation: intro-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) 0.95s forwards;
 }
+.intro-logo { animation: intro-logo 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-bar { animation: intro-bar 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+
+/* Bars that grow from zero (website check area scores). */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: none; } }
+.bar-grow { transform-origin: left; animation: bar-grow 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Shine that sweeps across primary buttons on hover. */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* Soft spotlight that follows the mouse over cards (position set by <Spotlight />). */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(83 74 183 / 0.09), transparent 60%);
+  transition: opacity 0.3s;
+}
+.spotlight:hover::before { opacity: 1; }
 
 /* Hovering the services strip pauses it, so anyone can read it at their own pace. */
 .animate-marquee:hover { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *:not(.animate-marquee), *::before, *::after { animation: none !important; transition: none !important; }
-  /* The services strip keeps moving, just more slowly, for people who prefer less motion. */
+  *:not(.animate-marquee, .hero-in, .intro-loader, .intro-logo, .intro-bar, .bar-grow), *::before, *::after { animation: none !important; transition: none !important; }
+  /* Calm versions: things still appear smoothly, they just don't travel. */
   .animate-marquee { animation-duration: 80s; }
+  .hero-in, .intro-logo { animation-name: fade-in; }
 }
 
 @media print {

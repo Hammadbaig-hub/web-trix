@@ -8,6 +8,12 @@ import { ServiceFinder } from "@/components/ServiceFinder";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
+import { Parallax } from "@/components/motion/Parallax";
+import { Tilt } from "@/components/motion/Tilt";
+import { CountUp } from "@/components/motion/CountUp";
+import { ScrollWords } from "@/components/motion/ScrollWords";
+import { ScrollFill } from "@/components/motion/ScrollFill";
+import { ScrollX } from "@/components/motion/ScrollX";
 
 const trust = ["Fixed written quotes", "Weekly live previews", "100% code ownership", "14-day bug-fix support"];
 
@@ -33,24 +39,24 @@ export default function Home() {
 
       {/* HERO */}
       <section className="grid-bg relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-lavender/50 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 h-[360px] w-[360px] rounded-full bg-coral/15 blur-3xl" />
+        <Parallax speed={0.25} className="pointer-events-none absolute -left-40 top-10"><div className="h-[420px] w-[420px] rounded-full bg-lavender/50 blur-3xl" /></Parallax>
+        <Parallax speed={-0.18} className="pointer-events-none absolute -right-20 bottom-0"><div className="h-[360px] w-[360px] rounded-full bg-coral/15 blur-3xl" /></Parallax>
         <div className="container-x relative grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-28">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-ink-2 shadow-card">
+            <span className="hero-in inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-ink-2 shadow-card">
               <span className="h-2 w-2 animate-pulse-dot rounded-full bg-success" /> Studio live · taking new builds
             </span>
-            <h1 className="title-display mt-6 text-[clamp(2.9rem,7vw,5.6rem)]">
+            <h1 className="hero-in title-display mt-6 text-[clamp(2.9rem,7vw,5.6rem)]" style={{ "--d": "120ms" } as React.CSSProperties}>
               We build what <span className="text-gradient">runs</span> your business.
             </h1>
-            <p className="lead mt-6 max-w-xl">
+            <p className="hero-in lead mt-6 max-w-xl" style={{ "--d": "260ms" } as React.CSSProperties}>
               Sharp websites, custom software, stores that convert, and AI that actually does the chores. <strong className="font-semibold text-ink">AI-accelerated, human-engineered.</strong> Built fast, shipped clean, yours to keep.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="btn-accent px-7 py-4 text-base">Start a project →</Link>
+            <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={{ "--d": "400ms" } as React.CSSProperties}>
+              <Link href="/contact" className="btn-accent btn-shine px-7 py-4 text-base">Start a project →</Link>
               <Link href="/free-audit" className="btn-ghost px-7 py-4 text-base">Get a free website check</Link>
             </div>
-            <ul className="mt-9 grid max-w-lg grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink-2">
+            <ul style={{ "--d": "520ms" } as React.CSSProperties} className="hero-in mt-9 grid max-w-lg grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink-2">
               {trust.map((t) => (
                 <li key={t} className="flex items-center gap-2"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-mint text-[11px] text-success">✓</span>{t}</li>
               ))}
@@ -58,7 +64,8 @@ export default function Home() {
           </div>
 
           {/* Hero visual: a live build board */}
-          <div className="relative mx-auto w-full max-w-xl">
+          <div className="hero-in relative mx-auto w-full max-w-xl" style={{ "--d": "300ms" } as React.CSSProperties}>
+            <Tilt>
             <div className="card relative overflow-hidden p-3 shadow-lift">
               <div className="flex items-center gap-2 border-b border-line px-2 pb-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
@@ -74,6 +81,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            </Tilt>
             <div className="card absolute -left-6 top-16 hidden animate-float items-center gap-3 px-4 py-3 sm:flex">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-mint font-bold text-success">90+</span>
               <div className="text-xs"><div className="font-semibold text-ink">PageSpeed target</div><div className="text-muted">on mobile</div></div>
@@ -97,13 +105,32 @@ export default function Home() {
         </div>
       </div>
 
+      {/* NUMBERS */}
+      <section className="border-b border-line bg-paper py-14">
+        <div className="container-x grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
+          {[
+            { to: 7, suffix: "", label: "Services under one roof" },
+            { to: 90, suffix: "+", label: "Mobile PageSpeed target" },
+            { to: 100, suffix: "%", label: "Code & accounts in your name" },
+            { to: 14, suffix: " days", label: "Bug-fix support after launch" },
+          ].map((n, i) => (
+            <div key={n.label} className="reveal" data-reveal="scale" data-delay={i * 90}>
+              <div className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"><CountUp to={n.to} suffix={n.suffix} /></div>
+              <div className="mt-2 text-sm text-muted">{n.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* WHY IT MATTERS */}
       <section className="section">
         <div className="container-x">
           <p className="eyebrow reveal">Why it matters</p>
-          <h2 className="reveal mt-5 max-w-5xl font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl">
-            Pretty mockups don’t process orders, answer customers, or save your team ten hours a week. <span className="text-gradient">Working software does.</span>
-          </h2>
+          <ScrollWords
+            className="mt-5 max-w-5xl font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl"
+            text="Pretty mockups don’t process orders, answer customers, or save your team ten hours a week."
+            accent="Working software does."
+          />
           <p className="lead reveal mt-6 max-w-2xl">We turn messy requirements into fast, reliable products your business can lean on.</p>
         </div>
       </section>
@@ -112,7 +139,7 @@ export default function Home() {
       <section className="section border-y border-line bg-white">
         <div className="container-x">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-            <div className="reveal">
+            <div className="reveal" data-reveal="left">
               <p className="eyebrow">Built for the AI era</p>
               <h2 className="title-section mt-5">AI-accelerated. <br />Human-engineered.</h2>
               <p className="lead mt-6">You know a website can be generated in minutes. So do we, and we use AI every day to move faster. The difference is what happens after the first draft: the thinking, the testing, and a team that answers for the result.</p>
@@ -129,7 +156,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="reveal overflow-x-auto" data-delay="100">
+            <div className="reveal overflow-x-auto" data-reveal="right" data-delay="100">
               <table className="w-full min-w-[560px] overflow-hidden rounded-xl2 border border-line text-sm">
                 <thead>
                   <tr className="bg-soft text-left">
@@ -168,7 +195,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
-              <Link key={s.id} href={`/services/${s.id}`} className={`card-hover reveal group flex flex-col p-7 ${i === 0 ? "lg:col-span-2" : ""}`} data-delay={(i % 3) * 70}>
+              <Link key={s.id} href={`/services/${s.id}`} className={`card-hover spotlight reveal group flex flex-col p-7 ${i === 0 ? "lg:col-span-2" : ""}`} data-delay={(i % 3) * 70}>
                 <div className="flex items-start justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-soft text-indigo transition group-hover:bg-indigo group-hover:text-white"><ServiceIcon id={s.id} /></span>
                   <span className="font-mono text-xs text-muted">{s.num}</span>
@@ -205,7 +232,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {projects.map((p, i) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="card-hover reveal group overflow-hidden p-4" data-delay={i * 90}>
+              <Link key={p.slug} href={`/work/${p.slug}`} className="card-hover spotlight reveal group overflow-hidden p-4" data-reveal="scale" data-delay={i * 90}>
                 <div className="grid grid-cols-[1.5fr_1fr] gap-3">
                   <ScreenMock theme={p.theme} screen={p.screens[0]} />
                   <div className="grid gap-3">
@@ -227,6 +254,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SCROLL-LINKED STATEMENT */}
+      <div className="overflow-hidden border-y border-line bg-white py-10" aria-hidden="true">
+        <ScrollX distance={420} className="whitespace-nowrap font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-none tracking-tight">
+          <span className="text-ink">Plan</span> <span className="text-coral">✦</span> <span className="text-transparent [-webkit-text-stroke:2px_var(--color-indigo)]">Design</span> <span className="text-coral">✦</span> <span className="text-ink">Build</span> <span className="text-coral">✦</span> <span className="text-transparent [-webkit-text-stroke:2px_var(--color-indigo)]">Launch</span> <span className="text-coral">✦</span> <span className="text-ink">Grow</span>
+        </ScrollX>
+        <ScrollX distance={420} direction={-1} className="mt-3 whitespace-nowrap font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-none tracking-tight">
+          <span className="text-transparent [-webkit-text-stroke:2px_var(--color-coral)]">Websites</span> <span className="text-indigo">✦</span> <span className="text-ink">Software</span> <span className="text-indigo">✦</span> <span className="text-transparent [-webkit-text-stroke:2px_var(--color-coral)]">Stores</span> <span className="text-indigo">✦</span> <span className="text-ink">AI</span> <span className="text-indigo">✦</span> <span className="text-transparent [-webkit-text-stroke:2px_var(--color-coral)]">Automation</span>
+        </ScrollX>
+      </div>
+
       {/* PROCESS */}
       <section className="section">
         <div className="container-x">
@@ -234,9 +271,10 @@ export default function Home() {
             <p className="eyebrow">How parts become product</p>
             <h2 className="title-section mt-5">Four steps. Zero black boxes.</h2>
           </div>
-          <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <ScrollFill className="mt-14 hidden h-1 lg:block" />
+          <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.num} className="reveal relative" data-delay={i * 80}>
+              <li key={s.num} className="reveal relative" data-reveal="up" data-delay={i * 140}>
                 <div className="card h-full p-7">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink font-mono text-sm font-semibold text-white">{s.num}</span>
@@ -254,8 +292,8 @@ export default function Home() {
       {/* FINDER + AUDIT HOOK */}
       <section id="finder" className="section scroll-mt-24 border-y border-line bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div className="reveal"><ServiceFinder /></div>
-          <div className="reveal" data-delay="100">
+          <div className="reveal" data-reveal="left"><ServiceFinder /></div>
+          <div className="reveal" data-reveal="right" data-delay="100">
             <p className="eyebrow">Already have a website?</p>
             <h2 className="title-section mt-5">See what it’s costing you, free.</h2>
             <p className="lead mt-5">Our instant check scores your site on speed basics, security and SEO structure in about ten seconds. No sign-up. If you want, a human sends you a prioritised fix plan.</p>

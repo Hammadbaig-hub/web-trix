@@ -9,7 +9,7 @@ import { answer as keywordAnswer, type Reply } from "./assistant";
 import { getRedis } from "./store";
 
 // Fast, low-cost model through Vercel AI Gateway. On Vercel it authenticates automatically (OIDC).
-const MODEL = process.env.ASSISTANT_MODEL ?? "anthropic/claude-haiku-5.5";
+export const MODEL = process.env.ASSISTANT_MODEL ?? "anthropic/claude-haiku-5.5";
 // Protects your AI Gateway credits: after this many AI answers per day, the keyword assistant takes over.
 const DAILY_AI_LIMIT = Number(process.env.ASSISTANT_DAILY_LIMIT ?? 400);
 
@@ -69,7 +69,18 @@ export type ChatTurn = { from: "me" | "bot"; text: string };
 // used up), skip AI for 10 minutes instead of making every visitor wait for a failing call.
 let aiPausedUntil = 0;
 
-async function underDailyLimit() {
+/** True when AI is switched on and not paused after a refusal. Shared by the assistant and the website check. */
+export function aiOn() {
+  return process.env.ASSISTANT_AI === "on" && Date.now() >= aiPausedUntil;
+}
+
+/** Call after a failed AI request: pauses AI for 10 minutes when retrying would not help. */
+export function aiFailed(err: unknown, where: string) {
+  if ((err as { isRetryable?: boolean })?.isRetryable === false) aiPausedUntil = Date.now() + 10 * 60_000;
+  console.error(`AI ${where} failed, using the built-in fallback:`, err instanceof Error ? err.message : err);
+}
+
+export async function underDailyLimit() {
   const redis = getRedis();
   if (!redis) return true;
   const key = `wtx:ai:${new Date().toISOString().slice(0, 10)}`;
@@ -80,7 +91,7 @@ async function underDailyLimit() {
 export async function aiAnswer(question: string, history: ChatTurn[]): Promise<Reply & { source: "ai" | "keyword" }> {
   const fallback = () => ({ ...keywordAnswer(question), source: "keyword" as const });
   // AI is opt-in: set ASSISTANT_AI=on in Vercel once AI Gateway is ready (credit card added).
-  if (process.env.ASSISTANT_AI !== "on" || Date.now() < aiPausedUntil) return fallback();
+  if (!aiOn()) return fallback();
   try {
     if (!(await underDailyLimit())) return fallback();
     const { output } = await generateText({
@@ -103,9 +114,7 @@ export async function aiAnswer(question: string, history: ChatTurn[]): Promise<R
     if (!text) return fallback();
     return { text, links: links.length ? links : undefined, source: "ai" };
   } catch (err) {
-    const retryable = (err as { isRetryable?: boolean })?.isRetryable;
-    if (retryable === false) aiPausedUntil = Date.now() + 10 * 60_000;
-    console.error("AI assistant failed, using keyword assistant:", err instanceof Error ? err.message : err);
+    aiFailed(err, "assistant");
     return fallback();
   }
 }
