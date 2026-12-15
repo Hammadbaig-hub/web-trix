@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 
 type Msg = { from: "bot" | "me"; text: string; links?: { href: string; label: string }[] };
 const starters = ["How much does a website cost?", "How long does it take?", "Do I own the code?", "Why not use an AI builder?"];
@@ -89,7 +90,7 @@ export function Assistant() {
           </form>
         </div>
       )}
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Close assistant" : "Open assistant"}
+      <button type="button" onClick={() => { if (!open) track("Assistant opened"); setOpen((v) => !v); }} aria-expanded={open} aria-label={open ? "Close assistant" : "Open assistant"}
         className="ml-auto flex h-14 items-center gap-2 rounded-full bg-indigo px-5 text-sm font-semibold text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-ink">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z" /></svg>
         <span className="hidden sm:inline">{open ? "Close" : "Questions? Ask us"}</span>

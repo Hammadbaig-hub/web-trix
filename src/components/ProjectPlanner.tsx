@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import { services } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 
@@ -101,7 +102,7 @@ export function ProjectPlanner() {
                   </dd>
                 </div>
               </dl>
-              <Link href={`/contact?service=${picked.join(",")}`} className="btn-accent mt-8 w-full py-3.5">Get my fixed quote →</Link>
+              <Link href={`/contact?service=${picked.join(",")}`} onClick={() => track("Planner quote clicked", { services: picked.join(","), weeks: `${plan.low}-${plan.high}` })} className="btn-accent mt-8 w-full py-3.5">Get my fixed quote →</Link>
               <p className="mt-3 text-center text-xs text-white/50">Free. No commitment. Reply within one business day.</p>
             </>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 
 type Check = { id: string; group: string; label: string; status: "pass" | "warn" | "fail"; detail: string };
 type Result = { url: string; finalUrl: string; score: number; timeMs: number; sizeKb: number; checks: Check[] };
@@ -50,6 +51,7 @@ export function AuditTool() {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error);
       setResult(data.result);
+      track("Website check run", { score: data.result.score });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -72,6 +74,7 @@ export function AuditTool() {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error);
       setSent(data.ref);
+      track("Fix plan requested", { score: result.score });
     } catch (err) {
       setLeadErr(err instanceof Error ? err.message : "Something went wrong.");
     } finally {

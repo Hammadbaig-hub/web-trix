@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 import { quiz, services } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 
@@ -10,8 +11,13 @@ export function ServiceFinder() {
   const [score, setScore] = useState<Record<string, number>>({});
 
   const pick = (id: string) => {
-    setScore((s) => ({ ...s, [id]: (s[id] ?? 0) + 1 }));
+    const next = { ...score, [id]: (score[id] ?? 0) + 1 };
+    setScore(next);
     setStep((s) => s + 1);
+    if (step + 1 === quiz.length) {
+      const top = Object.entries(next).sort((a, b) => b[1] - a[1])[0]?.[0];
+      track("Service finder completed", { match: top ?? "" });
+    }
   };
   const reset = () => { setStep(0); setScore({}); };
 

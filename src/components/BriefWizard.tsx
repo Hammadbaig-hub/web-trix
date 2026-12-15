@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
 import { services } from "@/data/services";
 import { budgetOptions, site, timelineOptions } from "@/data/site";
 
@@ -75,6 +76,7 @@ export function BriefWizard() {
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
       setRef(data.ref);
+      track("Brief sent", { services: b.services.join(", ").slice(0, 200), budget: b.budget, timeline: b.timeline });
       try { localStorage.removeItem(KEY); } catch {}
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Please email us instead.");
