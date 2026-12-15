@@ -41,6 +41,8 @@ const orgLd = {
   name: "Webtrix",
   url: site.url,
   email: site.email,
+  telephone: site.phones[0].tel,
+  contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, email: site.email, contactType: "sales", areaServed: "Worldwide", availableLanguage: ["English", "Urdu"] })),
   description: site.description,
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressCountry: "PK" },

@@ -146,6 +146,10 @@ color: transparent;
   & li::before { content: ""; @apply absolute left-1 top-[0.7em] h-2 w-2 rounded-full bg-coral; }
 }
 
+/* Elements waiting to slide in from the side must never make the page scroll sideways.
+   `clip` (unlike `hidden`) keeps the sticky header working. */
+html, body { overflow-x: clip; }
+
 /* Page-load entrance for the hero (pure CSS, runs before any JavaScript). */
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(28px); filter: blur(10px); }

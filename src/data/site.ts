@@ -11,6 +11,11 @@ export const site = {
   description:
     "Web and software studio from Pakistan: websites, custom software, Shopify and WordPress stores, AI and automation, SEO and speed. Fast, and yours to keep.",
   email: "webtrixdevofficial@gmail.com",
+  // Phone numbers: `tel` in international format (used for tap-to-call links and Google), `label` as shown.
+  phones: [
+    { tel: "+923001687060", label: "+92 300 168 7060" },
+    { tel: "+923296377588", label: "+92 329 637 7588" },
+  ],
   instagram: "https://instagram.com/webtrix.pk",
   instagramHandle: "@webtrix.pk",
   linkedin: "https://www.linkedin.com/company/webtrix-pk",

@@ -6,12 +6,13 @@ import { site } from "@/data/site";
 // /llms.txt: a short, clean summary of Webtrix for AI assistants (see llmstxt.org).
 export function GET() {
   const u = site.url;
+  const phones = site.phones.map((p) => p.label).join(" or ");
   const body = [
     `# ${site.name}`,
     "",
     `> ${site.description}`,
     "",
-    `AI-accelerated, human-engineered: we use AI to move faster on routine work; engineers own architecture, security, performance and every line that ships. Every project gets a fixed written quote, weekly live previews, 100% code ownership and 14-day bug-fix support. Contact: ${site.email}.`,
+    `AI-accelerated, human-engineered: we use AI to move faster on routine work; engineers own architecture, security, performance and every line that ships. Every project gets a fixed written quote, weekly live previews, 100% code ownership and 14-day bug-fix support. Contact: ${site.email}, phone ${phones}.`,
     "",
     "## Services",
     ...services.map((s) => `- [${s.name}](${u}/services/${s.id}): ${s.promise}`),
